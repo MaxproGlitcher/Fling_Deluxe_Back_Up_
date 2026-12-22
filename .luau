@@ -145,7 +145,7 @@ local MainTitle = Instance.new("TextLabel", mainFrame)
 MainTitle.Size = UDim2.new(1, -50, 0, 35)
 MainTitle.Position = UDim2.new(0, 12, 0, 4)
 MainTitle.BackgroundTransparency = 1
-MainTitle.Text = "FLING DELUXE 2.8"
+MainTitle.Text = "FLING DELUXE 2.9"
 MainTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
 MainTitle.TextSize = 13
 MainTitle.Font = Enum.Font.GothamBold
@@ -1178,6 +1178,146 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
     end)
 end)
 
+
+
+local SpinFrame = Instance.new("Frame", scrollFrame)
+SpinFrame.Size = UDim2.new(1, -4, 0, 75)
+SpinFrame.BackgroundColor3 = Color3.fromRGB(28, 28, 28)
+SpinFrame.BorderSizePixel = 0
+addCorner(SpinFrame, 8)
+
+local SpinTitle = Instance.new("TextLabel", SpinFrame)
+SpinTitle.Size = UDim2.new(1, -20, 0, 25)
+SpinTitle.Position = UDim2.new(0, 10, 0, 2)
+SpinTitle.BackgroundTransparency = 1
+SpinTitle.Text = "SPIN FLING"
+SpinTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+SpinTitle.TextSize = 11
+SpinTitle.Font = Enum.Font.GothamBold
+SpinTitle.TextXAlignment = Enum.TextXAlignment.Left
+
+local SpinButton = Instance.new("TextButton", SpinFrame)
+SpinButton.Size = UDim2.new(1, -90, 0, 28)
+SpinButton.Position = UDim2.new(0, 10, 0, 32)
+SpinButton.Text = "Spin: OFF"
+SpinButton.TextSize = 10
+SpinButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+SpinButton.Font = Enum.Font.GothamMedium
+SpinButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+SpinButton.BorderSizePixel = 0
+addCorner(SpinButton, 6)
+
+local SpinValueBox = Instance.new("TextBox", SpinFrame)
+SpinValueBox.Size = UDim2.new(0, 65, 0, 28)
+SpinValueBox.Position = UDim2.new(1, -75, 0, 32)
+SpinValueBox.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+SpinValueBox.Text = "90000000"
+SpinValueBox.PlaceholderText = "Force"
+SpinValueBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+SpinValueBox.TextSize = 10
+SpinValueBox.Font = Enum.Font.GothamMedium
+SpinValueBox.BorderSizePixel = 0
+addCorner(SpinValueBox, 6)
+
+
+local spinning = false
+local currentSpin = nil
+local spinConnection = nil
+
+local function stopSpin()
+	pcall(function()
+		spinning = false
+		if spinConnection then
+			spinConnection:Disconnect()
+			spinConnection = nil
+		end
+		if currentSpin then
+			currentSpin:Destroy()
+			currentSpin = nil
+		end
+		local root = getRoot(player.Character)
+		if root then
+			for _, v in pairs(root:GetChildren()) do
+				if v.Name == "Spinning" then
+					v:Destroy()
+				end
+			end
+		end
+	end)
+end
+
+local function startSpin()
+	pcall(function()
+		stopSpin()
+
+		local char = player.Character
+		local root = getRoot(char)
+		if not root then return end
+
+		
+		local Spin = Instance.new("BodyAngularVelocity")
+		Spin.Name = "Spinning"
+		Spin.MaxTorque = Vector3.new(0, math.huge, 0)
+		Spin.AngularVelocity = Vector3.new(0, 50, 0) 
+		Spin.Parent = root
+		currentSpin = Spin
+
+		spinning = true
+
+		
+		spinConnection = RunService.Heartbeat:Connect(function()
+			if not spinning then return end
+			if isFlinging then return end
+
+			local r = getRoot(player.Character)
+			if not r or not r.Parent then return end
+
+			local Force = tonumber(SpinValueBox.Text) or 90000000
+			local vel = r.Velocity
+			local movel = 0.1
+
+			
+			r.Velocity = vel * Force + Vector3.new(0, Force, 0)
+
+			RunService.RenderStepped:Wait()
+			if r and r.Parent then
+				r.Velocity = vel
+			end
+
+			RunService.Stepped:Wait()
+			if r and r.Parent then
+				r.Velocity = vel + Vector3.new(0, movel, 0)
+			end
+		end)
+	end)
+end
+
+MouseButtonFix(SpinButton, function()
+	pcall(function()
+		if spinning then
+			SpinButton.Text = "Spin: OFF"
+			SpinButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+			stopSpin()
+		else
+			SpinButton.Text = "Spin: ON"
+			SpinButton.BackgroundColor3 = Color3.fromRGB(220, 40, 40)
+			startSpin()
+		end
+	end)
+end)
+
+SpinValueBox.FocusLost:Connect(function()
+	if spinning then
+		startSpin()
+	end
+end)
+
+player.CharacterAdded:Connect(function()
+	if SpinButton.Text == "Spin: ON" then
+		task.wait(0.7)
+		startSpin()
+	end
+end)
 
 local AntiFlingFrame = Instance.new("Frame", scrollFrame)
 AntiFlingFrame.Size = UDim2.new(1, -4, 0, 80)
