@@ -43,6 +43,7 @@ Features included:
 * Loop Target Fling
 * Loop Target Fling All
 * Drop Kick Fling
+* Spin Fling
 * Anti Fling
 
 ## Security & Transparency
