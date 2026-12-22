@@ -84,6 +84,8 @@ Providing a transparent, safe, and trusted experience for the community.
 
 Created and maintained by MaxproGlitcher
 
+© 2026 MaxproGlitcher. All Rights Reserved.
+
 ![image atl](https://github.com/MaxproGlitcher/Fling_Deluxe_Back_Up_/blob/e57b0eff03995091321649b06ac1114eea3f2089/Logo-Center.png)
 
 
