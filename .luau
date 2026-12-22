@@ -145,7 +145,7 @@ local MainTitle = Instance.new("TextLabel", mainFrame)
 MainTitle.Size = UDim2.new(1, -50, 0, 35)
 MainTitle.Position = UDim2.new(0, 12, 0, 4)
 MainTitle.BackgroundTransparency = 1
-MainTitle.Text = "FLING DELUXE 2.7"
+MainTitle.Text = "FLING DELUXE 2.8"
 MainTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
 MainTitle.TextSize = 13
 MainTitle.Font = Enum.Font.GothamBold
@@ -153,7 +153,7 @@ MainTitle.TextXAlignment = Enum.TextXAlignment.Left
 
 local DiscordCredits = Instance.new("TextLabel", mainFrame)
 DiscordCredits.Size = UDim2.new(0, 200, 0, 15)
-DiscordCredits.Position = UDim2.new(1, -210, 1, -27)
+DiscordCredits.Position = UDim2.new(1, -225, 1, -27)
 DiscordCredits.BackgroundTransparency = 1
 DiscordCredits.Text = "Discord : maxproglitcher"
 DiscordCredits.TextColor3 = Color3.fromRGB(140, 140, 140)
@@ -163,7 +163,7 @@ DiscordCredits.TextXAlignment = Enum.TextXAlignment.Right
 
 local CreatorCredits = Instance.new("TextLabel", mainFrame)
 CreatorCredits.Size = UDim2.new(0, 200, 0, 15)
-CreatorCredits.Position = UDim2.new(1, -210, 1, -15)
+CreatorCredits.Position = UDim2.new(1, -225, 1, -15)
 CreatorCredits.BackgroundTransparency = 1
 CreatorCredits.Text = "by MaxproGlitcher"
 CreatorCredits.TextColor3 = Color3.fromRGB(140, 140, 140)
@@ -171,7 +171,36 @@ CreatorCredits.TextSize = 10
 CreatorCredits.Font = Enum.Font.GothamBold
 CreatorCredits.TextXAlignment = Enum.TextXAlignment.Right
 
+
+ local resizeBtn = Instance.new("TextButton")
+resizeBtn.Name = "ResizeButton"
+resizeBtn.Size = UDim2.new(0, 20, 0, 20)
+resizeBtn.Position = UDim2.new(1, -18, 1, -18)
+resizeBtn.BackgroundTransparency = 1
+resizeBtn.Text = "◢"
+resizeBtn.TextColor3 = Color3.fromRGB(140, 140, 140)
+resizeBtn.TextSize = 14
+resizeBtn.Font = Enum.Font.GothamBold
+resizeBtn.ZIndex = 15
+resizeBtn.Parent = mainFrame
+
+resizeBtn.MouseEnter:Connect(function()
+	pcall(function()
+		resizeBtn.TextColor3 = Color3.fromRGB(200, 200, 200)
+	end)
+end)
+
+resizeBtn.MouseLeave:Connect(function()
+	pcall(function()
+		resizeBtn.TextColor3 = Color3.fromRGB(140, 140, 140)
+	end)
+end)
+
+
 local dragging, dragInput, dragStart, startPos
+local resizing = false
+local resizeStart, startSize
+
 local function updateDrag(input)
     local delta = input.Position - dragStart
     local pos = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
@@ -196,8 +225,35 @@ mainFrame.InputChanged:Connect(function(input)
 end)
 
 UserInputService.InputChanged:Connect(function(input)
-    if dragging and input == dragInput then updateDrag(input) end
+    if dragging and input == dragInput then 
+		updateDrag(input) 
+	end
 end)
+
+
+resizeBtn.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		resizing = true
+		resizeStart = input.Position
+		startSize = mainFrame.AbsoluteSize
+		
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				resizing = false
+			end
+		end)
+	end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+	if resizing and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		local delta = input.Position - resizeStart
+		local newX = math.clamp(startSize.X + delta.X, 300, 900)
+		local newY = math.clamp(startSize.Y + delta.Y, 350, 800)
+		mainFrame.Size = UDim2.new(0, newX, 0, newY)
+	end
+end)
+
 
 local scrollFrame = Instance.new("ScrollingFrame", mainFrame)
 scrollFrame.Size = UDim2.new(1, -16, 1, -85) 
