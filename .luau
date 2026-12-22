@@ -38,55 +38,55 @@
 --------------------------------------------------------------------------------------------------------------------
 ]]
 
-Services = setmetatable({}, { 
-	__index = function(self, name) 
-		local success, service = pcall(function() 
-			return game:GetService(name) 
-		end) 
- 
-		if success then 
-			rawset(self, name, service) 
-			return service 
-		end 
- 
-		error("Invalid Service: " .. tostring(name)) 
-	end 
-}) 
+Services = setmetatable({}, {
+	__index = function(self, name)
+		local success, service = pcall(function()
+			return game:GetService(name)
+		end)
+
+		if success then
+			rawset(self, name, service)
+			return service
+		end
+
+		error("Invalid Service: " .. tostring(name))
+	end
+})
 
 if not game:IsLoaded() then
 	game.Loaded:Wait()
 end
 
-Players = Services.Players
-TweenService = Services.TweenService
-UserInputService = Services.UserInputService
-RunService = Services.RunService
-player = Players.LocalPlayer
-InstanceNew = Instance.new
-Wait = task.wait
+Players = (Services.Players)
+TweenService = (Services.TweenService)
+UserInputService = (Services.UserInputService)
+RunService = (Services.RunService)
+player = (Players.LocalPlayer)
+InstanceNew = (Instance.new)
+Wait = (task.wait)
 
-NaProtectUI = NaProtectUI or function(gui) gui.Parent = player:GetService("PlayerGui") end
-NAgui = NAgui or { draggerV2 = function(...) end }
-MouseButtonFix = MouseButtonFix or function(btn, callback) btn.MouseButton1Click:Connect(callback) end
-NAlib = NAlib or { disconnect = function(...) end, connect = function(...) end }
-Lower = Lower or string.lower
-Sub = Sub or string.sub
-Discover = Discover or function(t, v) return table.find(t, v) end
-getPlrHum = getPlrHum or function(char) return char and char:FindFirstChildOfClass("Humanoid") end
-getHead = getHead or function(char) return char and (char:FindFirstChild("Head") or char:FindFirstChild("UpperTorso")) end
+NaProtectUI = (NaProtectUI) or function(gui) gui.Parent = player:GetService("PlayerGui") end
+NAgui = (NAgui) or { draggerV2 = function(...) end }
+MouseButtonFix = (MouseButtonFix) or function(btn, callback) btn.MouseButton1Click:Connect(callback) end
+NAlib = (NAlib) or { disconnect = function(...) end, connect = function(...) end }
+Lower = (Lower) or (string.lower)
+Sub = (Sub) or (string.sub)
+Discover = (Discover) or function(t, v) return table.find(t, v) end
+getPlrHum = (getPlrHum) or function(char) return char and char:FindFirstChildOfClass("Humanoid") end
+getHead = (getHead) or function(char) return char and (char:FindFirstChild("Head") or char:FindFirstChild("UpperTorso")) end
 getRoot = function(char) return char and (char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso")) end
-flingManager = flingManager or {}
+flingManager = (flingManager) or {}
 
 if clickflingUI then clickflingUI:Destroy() end
-walkflinging = false 
-loopTargeting = false 
+walkflinging = false
+loopTargeting = false
 tumbleMode = false
 loopTargetingAll = false
-selectedPlayers = {} 
+selectedPlayers = {}
 
-screenGui = InstanceNew("ScreenGui")
+screenGui = (InstanceNew("ScreenGui"))
 screenGui.Name = "ClickFlingModernGUI"
-clickflingUI = screenGui
+clickflingUI = (screenGui)
 
 pcall(function()
     if gethui then
@@ -160,7 +160,7 @@ local MainTitle = Instance.new("TextLabel", mainFrame)
 MainTitle.Size = UDim2.new(1, -50, 0, 35)
 MainTitle.Position = UDim2.new(0, 12, 0, 4)
 MainTitle.BackgroundTransparency = 1
-MainTitle.Text = "FLING DELUXE 3.0"
+MainTitle.Text = "FLING DELUXE 3.1"
 MainTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
 MainTitle.TextSize = 13
 MainTitle.Font = Enum.Font.GothamBold
